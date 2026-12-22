@@ -1,0 +1,3 @@
+# Raw datasets & large generated files
+data/raw/
+*.csv
