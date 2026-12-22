@@ -1,0 +1,36 @@
+{
+  "model_type": "LinearRegression (StandardScaler + OLS)",
+  "features": [
+    "Lag1_Revenue",
+    "Lag2_Revenue",
+    "Lag1_Units",
+    "Lag1_Orders",
+    "Rolling3_Revenue",
+    "MonthSin",
+    "MonthCos"
+  ],
+  "train_period": "2010-02 to 2011-07",
+  "test_period": "2011-08 to 2011-11",
+  "train_rows": 43903,
+  "test_rows": 10357,
+  "baseline_metrics": {
+    "MAE": 198.26,
+    "RMSE": 616.37,
+    "R2": 0.6044
+  },
+  "model_metrics": {
+    "MAE": 193.79,
+    "RMSE": 636.05,
+    "R2": 0.5788
+  },
+  "coefficients": {
+    "Lag1_Revenue": 295.429,
+    "Lag2_Revenue": -2.5865,
+    "Lag1_Units": -39.6865,
+    "Lag1_Orders": 172.6205,
+    "Rolling3_Revenue": 193.8788,
+    "MonthSin": -22.6875,
+    "MonthCos": -14.3487
+  },
+  "note": "Dataset excludes partial month 2011-12 and lacks cost/profit fields. Estimates are historical-trend projections, not guarantees."
+}
