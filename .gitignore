@@ -1,3 +1,28 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
 # Raw datasets & large generated files
 data/raw/
 *.csv
+*.xlsx
+*.parquet
+*.zip
+
+# Vector stores & saved model artifacts (uncomment *.pkl / *.joblib if you prefer not to track them)
+faiss_index/
+*.faiss
+*.pkl
+*.joblib
+
+# React / Node frontend
+node_modules/
+frontend/dist/
+frontend/build/
+.npm/
+
+# Jupyter & OS clutter
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
