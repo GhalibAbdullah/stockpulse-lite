@@ -26,3 +26,7 @@ frontend/build/
 .ipynb_checkpoints/
 .DS_Store
 Thumbs.db
+
+node_modules
+__pycache__
+.git

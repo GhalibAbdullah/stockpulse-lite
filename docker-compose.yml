@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DATA_PATH=/app/data/processed/online_retail_cleaned.parquet
+      - MODEL_PATH=/app/models/revenue_linear_regression.joblib
+      - FAISS_INDEX_PATH=/app/app/rag/faiss_index
+      - ALLOWED_ORIGINS=http://localhost:5173,http://localhost:3000
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
