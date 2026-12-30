@@ -26,7 +26,7 @@ def get_df() -> pd.DataFrame:
         with _df_lock:
             if _df_cache is None:
                 df = pd.read_parquet(DATA_PATH, columns=REQUIRED_COLUMNS)
-                for col in ["YearMonth", "Country", "StockCode", "Description", "CustomerID_str", "Invoice"]:
+                for col in ["Country", "StockCode", "Description", "CustomerID_str", "Invoice"]:
                     if col in df.columns:
                         df[col] = df[col].astype("category")
                 df["Revenue"] = df["Revenue"].astype("float32")
