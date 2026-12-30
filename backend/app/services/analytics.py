@@ -1,16 +1,31 @@
+import threading
 import pandas as pd
 from typing import Optional
 from app.core.config import DATA_PATH
 
 _df_cache: Optional[pd.DataFrame] = None
+_df_lock = threading.Lock()
+
+REQUIRED_COLUMNS = [
+    "YearMonth",
+    "Country",
+    "Revenue",
+    "Invoice",
+    "Quantity",
+    "HasCustomerID",
+    "CustomerID_str",
+    "StockCode",
+    "Description",
+    "Price",
+]
 
 
 def get_df() -> pd.DataFrame:
     global _df_cache
     if _df_cache is None:
-        df = pd.read_parquet(DATA_PATH)
-        df["InvoiceDate"] = pd.to_datetime(df["InvoiceDate"])
-        _df_cache = df
+        with _df_lock:
+            if _df_cache is None:
+                _df_cache = pd.read_parquet(DATA_PATH, columns=REQUIRED_COLUMNS)
     return _df_cache
 
 
