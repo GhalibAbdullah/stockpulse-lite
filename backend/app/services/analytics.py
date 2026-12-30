@@ -130,16 +130,26 @@ def get_country_sales(start_month=None, end_month=None, exclude_uk: bool = True,
 
 def get_repeat_customers(start_month=None, end_month=None, country=None) -> list[dict]:
     df = filter_df(start_month, end_month, country)
-    df_id = df[df["HasCustomerID"]]
+    cols = ["CustomerID_str", "Invoice", "Revenue"]
+    df_id = df.loc[df["HasCustomerID"], cols]
     if df_id.empty:
         return []
-    cust = df_id.groupby("CustomerID_str", as_index=False).agg(
-        orders=("Invoice", "nunique"), spend=("Revenue", "sum")
+
+    cust = df_id.groupby("CustomerID_str", observed=True).agg(
+        orders=("Invoice", "nunique"),
+        spend=("Revenue", "sum"),
     )
-    cust["segment"] = cust["orders"].apply(lambda x: "One-Time Buyer" if x == 1 else "Repeat Buyer (2+ Orders)")
-    summary = cust.groupby("segment", as_index=False).agg(
-        customers=("CustomerID_str", "count"),
-        revenue=("spend", "sum"),
-    )
-    summary["revenue"] = summary["revenue"].round(2)
-    return summary.to_dict(orient="records")
+    one_time_mask = cust["orders"] == 1
+    results = []
+    for label, mask in [
+        ("One-Time Buyer", one_time_mask),
+        ("Repeat Buyer (2+ Orders)", ~one_time_mask),
+    ]:
+        sub = cust.loc[mask]
+        if not sub.empty:
+            results.append({
+                "segment": label,
+                "customers": int(len(sub)),
+                "revenue": round(float(sub["spend"].sum()), 2),
+            })
+    return results
