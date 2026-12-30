@@ -25,7 +25,14 @@ def get_df() -> pd.DataFrame:
     if _df_cache is None:
         with _df_lock:
             if _df_cache is None:
-                _df_cache = pd.read_parquet(DATA_PATH, columns=REQUIRED_COLUMNS)
+                df = pd.read_parquet(DATA_PATH, columns=REQUIRED_COLUMNS)
+                for col in ["YearMonth", "Country", "StockCode", "Description", "CustomerID_str", "Invoice"]:
+                    if col in df.columns:
+                        df[col] = df[col].astype("category")
+                df["Revenue"] = df["Revenue"].astype("float32")
+                df["Price"] = df["Price"].astype("float32")
+                df["Quantity"] = df["Quantity"].astype("int32")
+                _df_cache = df
     return _df_cache
 
 
