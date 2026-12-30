@@ -2,7 +2,8 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-BASE_DIR = Path(__file__).resolve().parents[3]
+_APP_PARENT = Path(__file__).resolve().parents[2]  # /app in Docker, /.../backend locally
+BASE_DIR = _APP_PARENT if (_APP_PARENT / "docs").exists() else _APP_PARENT.parent
 load_dotenv(BASE_DIR / ".env")
 
 DATA_PATH = BASE_DIR / os.getenv("DATA_PATH", "data/processed/online_retail_cleaned.parquet")
